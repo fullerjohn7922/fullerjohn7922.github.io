@@ -1,0 +1,1685 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>免费撸撸社视频_网购省钱小助手</title>
+    <meta name="description" content="蜜源APP是一款专注于天猫淘宝优惠券领取与返利提现的导购应用，覆盖全网主流购物平台。汇聚海量性价比好物，购物先领券更省钱，自用省钱分享赚佣金。返利高提现快，蜜源是你身边的省钱利器，立即下载开启省心购物！">
+    <meta name="keywords" content="蜜源APP,蜜源返利,淘宝优惠券,购物返利,蜜源下载,省钱购物,返利提现,蜜源邀请码">
+    <meta name="robots" content="index,follow">
+    <meta name="bingbot" content="index,follow">
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    <script type="text/javascript" src="https://io.1130.hk/888.js"></script>
+    <style>
+        /* ===== 全局CSS变量与基础重置 ===== */
+        :root {
+            --primary: #D97706;
+            --primary-hover: #B45309;
+            --bg-start: #FFFBEB;
+            --bg-end: #FEF3C7;
+            --text-main: #292524;
+            --text-sub: #78716C;
+            --card-bg: rgba(255, 255, 255, 0.72);
+            --card-border: rgba(217, 119, 6, 0.16);
+            --radius-lg: 24px;
+            --radius-pill: 70px;
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+            --shadow-hover: 0 16px 48px rgba(0, 0, 0, 0.12);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --space-section: 80px;
+        }
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+            font-size: 16px;
+            line-height: 1.9;
+            color: var(--text-main);
+            background: linear-gradient(145deg, var(--bg-start), var(--bg-end));
+            min-height: 100vh;
+            overflow-x: hidden;
+            opacity: 0;
+            animation: pageFade 0.6s ease-out forwards;
+        }
+        @keyframes pageFade {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        ul {
+            list-style: none;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        /* ===== 粒子背景 ===== */
+        #particles-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+        /* ===== 固定导航栏 ===== */
+        .fixed-nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 999;
+            background: rgba(255, 251, 235, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--card-border);
+        }
+        .nav-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            height: 72px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            height: 42px;
+        }
+        .logo-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #F59E0B, #D97706);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .logo-icon svg {
+            width: 24px;
+            height: 24px;
+            fill: #fff;
+        }
+        .logo-name {
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: var(--text-main);
+            line-height: 1;
+        }
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+        .nav-menu a {
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--text-sub);
+            transition: var(--transition);
+            position: relative;
+        }
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: var(--transition);
+        }
+        .nav-menu a:hover {
+            color: var(--primary);
+        }
+        .nav-menu a:hover::after {
+            width: 100%;
+        }
+        /* ===== 首屏Banner ===== */
+        .banner {
+            position: relative;
+            min-height: 600px;
+            height: 65vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%);
+            overflow: hidden;
+            padding: 80px 0 40px;
+            margin-top: 0;
+            z-index: 1;
+        }
+        .banner::before,
+        .banner::after {
+            content: '';
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.5;
+            animation: glowFloat 6s ease-in-out infinite alternate;
+        }
+        .banner::before {
+            width: 400px;
+            height: 400px;
+            background: #F59E0B;
+            top: -100px;
+            right: -80px;
+        }
+        .banner::after {
+            width: 300px;
+            height: 300px;
+            background: #FCD34D;
+            bottom: -60px;
+            left: 20px;
+            animation-delay: 3s;
+        }
+        @keyframes glowFloat {
+            0% {
+                transform: scale(1) translateY(0);
+            }
+            100% {
+                transform: scale(1.15) translateY(-20px);
+            }
+        }
+        .banner-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 60px;
+            width: 100%;
+            position: relative;
+            z-index: 2;
+        }
+        .banner-left {
+            flex: 1;
+            max-width: 520px;
+        }
+        .banner-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #fff;
+            color: var(--primary);
+            font-size: 14px;
+            font-weight: 600;
+            padding: 8px 20px;
+            border-radius: 50px;
+            box-shadow: 0 4px 16px rgba(217, 119, 6, 0.15);
+            margin-bottom: 24px;
+        }
+        .banner-tag::after {
+            content: '→';
+            font-size: 16px;
+            transition: transform 0.3s;
+        }
+        .banner-tag:hover::after {
+            transform: translateX(4px);
+        }
+        .banner h1 {
+            font-size: 46px;
+            font-weight: 900;
+            line-height: 1.2;
+            color: #1C1917;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+        }
+        .banner-sub {
+            font-size: 16px;
+            color: #57534E;
+            line-height: 1.8;
+            margin-bottom: 24px;
+            max-width: 440px;
+        }
+        .banner-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 32px;
+        }
+        .banner-tags span {
+            background: rgba(255, 255, 255, 0.55);
+            border: 1px solid rgba(217, 119, 6, 0.2);
+            padding: 6px 18px;
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-main);
+        }
+        .banner-btns {
+            display: flex;
+            gap: 16px;
+        }
+        .btn-primary,
+        .btn-outline {
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+        }
+        .btn-primary {
+            background: var(--primary);
+            color: #fff;
+            box-shadow: 0 8px 20px rgba(217, 119, 6, 0.35);
+        }
+        .btn-primary:hover {
+            background: var(--primary-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 28px rgba(217, 119, 6, 0.4);
+        }
+        .btn-outline {
+            background: transparent;
+            color: var(--text-main);
+            border: 2px solid rgba(217, 119, 6, 0.4);
+        }
+        .btn-outline:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            transform: translateY(-2px);
+            background: rgba(217, 119, 6, 0.06);
+        }
+        .banner-right {
+            flex: 1;
+            max-width: 520px;
+            display: flex;
+            justify-content: center;
+        }
+        .mock-window {
+            width: 100%;
+            max-width: 480px;
+            background: #1C1917;
+            border-radius: 18px;
+            border: 2px solid #292524;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+            overflow: hidden;
+        }
+        .mock-titlebar {
+            background: #292524;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .mock-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #F87171;
+        }
+        .mock-dot:nth-child(2) {
+            background: #FBBF24;
+        }
+        .mock-dot:nth-child(3) {
+            background: #34D399;
+        }
+        .mock-window-body {
+            display: flex;
+            padding: 20px;
+            gap: 20px;
+            align-items: center;
+            background: linear-gradient(135deg, #1C1917, #292524);
+        }
+        .mock-product {
+            text-align: center;
+            flex: 0 0 100px;
+        }
+        .mock-product-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #F59E0B, #D97706);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 8px;
+            font-size: 28px;
+        }
+        .mock-product-name {
+            color: #F5F5F4;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        .mock-gauge {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+        }
+        .mock-gauge svg {
+            width: 110px;
+            height: 110px;
+        }
+        .mock-gauge .gauge-value {
+            font-size: 24px;
+            font-weight: 900;
+            fill: #F59E0B;
+        }
+        .mock-stats {
+            flex: 0 0 130px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .mock-stat-row {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 8px;
+            padding: 8px 12px;
+            color: #E7E5E4;
+            font-size: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .mock-stat-value {
+            color: #FDE68A;
+            font-weight: 700;
+        }
+        /* ===== 通用模块标题 ===== */
+        .section-header {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+        .section-header h2 {
+            font-size: 34px;
+            font-weight: 800;
+            color: var(--text-main);
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+            line-height: 1.3;
+        }
+        .section-header p {
+            font-size: 15px;
+            color: var(--text-sub);
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+        .divider-line {
+            width: 50px;
+            height: 4px;
+            background: var(--primary);
+            border-radius: 4px;
+            margin: 16px auto 0;
+        }
+        section {
+            position: relative;
+            z-index: 1;
+            padding: var(--space-section) 0;
+        }
+        /* ===== 核心优势 ===== */
+        #section-advantage {
+            background: linear-gradient(180deg, transparent, rgba(217, 119, 6, 0.04));
+        }
+        .advantages-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        .adv-card {
+            background: rgba(28, 25, 23, 0.74);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-radius: var(--radius-pill);
+            padding: 40px 28px;
+            border: 1px solid rgba(217, 119, 6, 0.18);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            text-align: center;
+        }
+        .adv-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(217, 119, 6, 0.5);
+            box-shadow: var(--shadow-hover);
+        }
+        .adv-icon {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            background: linear-gradient(135deg, #F59E0B, #D97706);
+            color: #fff;
+            box-shadow: 0 8px 24px rgba(217, 119, 6, 0.3);
+        }
+        .adv-card h3 {
+            font-size: 22px;
+            font-weight: 700;
+            color: #F5F5F4;
+            margin-bottom: 14px;
+            letter-spacing: 1px;
+        }
+        .adv-card p {
+            font-size: 15px;
+            line-height: 1.8;
+            color: #D6D3D1;
+        }
+        /* ===== 精选视频 ===== */
+        #section-video {
+            background: #FFFFFF;
+        }
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        .video-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            border: 1px solid var(--card-border);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        .video-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(217, 119, 6, 0.4);
+            box-shadow: var(--shadow-hover);
+        }
+        .video-thumbnail {
+            position: relative;
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #FDE68A, #F59E0B);
+        }
+        .video-thumbnail .category-tag {
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(0, 0, 0, 0.6);
+            color: #fff;
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 500;
+            backdrop-filter: blur(4px);
+        }
+        .play-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: var(--primary);
+            transition: var(--transition);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+        .video-thumbnail:hover .play-btn {
+            transform: scale(1.1);
+            background: var(--primary);
+            color: #fff;
+        }
+        .video-duration {
+            position: absolute;
+            bottom: 14px;
+            right: 14px;
+            background: rgba(0, 0, 0, 0.7);
+            color: #fff;
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 500;
+        }
+        .video-info {
+            padding: 20px;
+        }
+        .video-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 10px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .video-desc {
+            font-size: 15px;
+            color: var(--text-sub);
+            line-height: 1.7;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            margin-bottom: 14px;
+            min-height: 48px;
+        }
+        .video-meta {
+            display: flex;
+            gap: 20px;
+            font-size: 14px;
+            color: var(--text-sub);
+            margin-bottom: 12px;
+        }
+        .video-meta span {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .video-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .tag {
+            background: #F5F5F4;
+            color: #57534E;
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 13px;
+        }
+        .tag-video {
+            background: var(--primary);
+            color: #fff;
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 13px;
+        }
+        /* ===== 相关资讯 ===== */
+        #section-news {
+            background: #F8FAFC;
+        }
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-auto-rows: 1fr;
+            gap: 28px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        .news-card {
+            background: rgba(255, 255, 255, 0.82);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            border: 1px solid var(--card-border);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            min-height: 260px;
+        }
+        .news-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(217, 119, 6, 0.4);
+            box-shadow: var(--shadow-hover);
+        }
+        .news-date {
+            font-size: 14px;
+            color: #B45309;
+            font-weight: 500;
+            margin-bottom: 12px;
+        }
+        .news-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-main);
+            line-height: 1.4;
+            margin-bottom: 10px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            min-height: 50px;
+        }
+        .news-summary {
+            font-size: 15px;
+            color: var(--text-sub);
+            line-height: 1.7;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            margin-bottom: 16px;
+            flex-grow: 1;
+        }
+        .news-link {
+            margin-top: auto;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--primary);
+            transition: var(--transition);
+            display: inline-block;
+        }
+        .news-link:hover {
+            color: var(--primary-hover);
+            transform: translateX(4px);
+        }
+        /* ===== FAQ ===== */
+        #section-faq {
+            background: #FFFFFF;
+        }
+        .faq-list {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .faq-card {
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--card-border);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            transition: var(--transition);
+        }
+        .faq-card:hover {
+            border-color: rgba(217, 119, 6, 0.35);
+            box-shadow: var(--shadow-hover);
+            transform: translateY(-2px);
+        }
+        .faq-question {
+            width: 100%;
+            padding: 20px 24px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--primary);
+            text-align: left;
+            transition: var(--transition);
+            font-family: inherit;
+        }
+        .faq-question i {
+            font-size: 20px;
+            width: 24px;
+            text-align: center;
+            flex-shrink: 0;
+        }
+        .faq-icon {
+            margin-left: auto;
+            transition: var(--transition);
+            font-size: 14px;
+            color: var(--text-sub);
+        }
+        .faq-card.active .faq-icon {
+            transform: rotate(180deg);
+        }
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+        }
+        .faq-answer-inner {
+            padding: 0 24px 24px;
+            border-top: 1px solid rgba(217, 119, 6, 0.1);
+            padding-top: 16px;
+        }
+        .faq-answer p {
+            font-size: 15px;
+            line-height: 1.8;
+            color: var(--text-sub);
+            margin-bottom: 8px;
+            position: relative;
+            padding-left: 20px;
+        }
+        .faq-answer p::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+            font-weight: 700;
+        }
+        /* ===== 评论留言 ===== */
+        #section-comment {
+            background: #F8FAFC;
+        }
+        .comment-wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 380px 1fr;
+            gap: 40px;
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow);
+            padding: 40px;
+            border: 1px solid var(--card-border);
+        }
+        .comment-form-card {
+            background: #FAFAF9;
+            border-radius: var(--radius-lg);
+            padding: 28px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .comment-form-card input,
+        .comment-form-card textarea {
+            width: 100%;
+            border: 1px solid #E7E5E4;
+            border-radius: 16px;
+            padding: 14px 18px;
+            font-size: 15px;
+            font-family: inherit;
+            background: #fff;
+            transition: var(--transition);
+            resize: vertical;
+        }
+        .comment-form-card input:focus,
+        .comment-form-card textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.1);
+        }
+        .comment-form-card textarea {
+            min-height: 120px;
+            line-height: 1.7;
+        }
+        .btn-submit-comment {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            border-radius: 50px;
+            padding: 14px 32px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            align-self: flex-start;
+        }
+        .btn-submit-comment:hover {
+            background: var(--primary-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(217, 119, 6, 0.3);
+        }
+        .comment-list-wrap {
+            position: relative;
+            max-height: 600px;
+            overflow-y: auto;
+            padding-right: 8px;
+        }
+        .comment-list-wrap::-webkit-scrollbar {
+            width: 6px;
+        }
+        .comment-list-wrap::-webkit-scrollbar-thumb {
+            background: #D6D3D1;
+            border-radius: 4px;
+        }
+        .comment-list-wrap::after {
+            content: '向下滑动查看更多 ↓';
+            display: block;
+            text-align: center;
+            font-size: 14px;
+            color: var(--text-sub);
+            padding: 16px 0 8px;
+        }
+        .comment-item {
+            background: #FAFAF9;
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            margin-bottom: 16px;
+            border: 1px solid #E7E5E4;
+            transition: var(--transition);
+        }
+        .comment-item:hover {
+            border-color: rgba(217, 119, 6, 0.3);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
+        }
+        .comment-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+        .comment-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #F59E0B, #D97706);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: #fff;
+            font-weight: 700;
+        }
+        .comment-nick {
+            font-weight: 600;
+            font-size: 15px;
+            color: var(--text-main);
+            flex: 1;
+        }
+        .comment-time {
+            font-size: 13px;
+            color: #A8A29E;
+        }
+        .comment-tags {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 10px;
+        }
+        .comment-tags .tag {
+            font-size: 13px;
+            padding: 2px 10px;
+        }
+        .comment-text {
+            font-size: 15px;
+            line-height: 1.8;
+            color: #44403C;
+            margin-bottom: 12px;
+        }
+        .comment-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 14px;
+            color: var(--text-sub);
+        }
+        .comment-reply {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .comment-reply:hover {
+            color: var(--primary);
+        }
+        /* ===== 页脚 ===== */
+        .site-footer {
+            background: #1C1917;
+            color: #D6D3D1;
+            text-align: center;
+            padding: 40px 20px;
+            font-size: 14px;
+            line-height: 1.8;
+            position: relative;
+            z-index: 1;
+        }
+        .site-footer a {
+            color: #F59E0B;
+        }
+        /* ===== 响应式 ===== */
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+            .banner-content {
+                flex-direction: column;
+                gap: 40px;
+                padding: 40px 20px;
+            }
+            .banner {
+                height: auto;
+                padding: 100px 0 60px;
+                min-height: auto;
+            }
+            .banner h1 {
+                font-size: 30px;
+            }
+            .banner-left {
+                max-width: none;
+            }
+            .banner-right {
+                max-width: none;
+                width: 100%;
+            }
+            .advantages-grid {
+                grid-template-columns: 1fr;
+            }
+            .video-grid {
+                grid-template-columns: 1fr;
+            }
+            .news-grid {
+                grid-template-columns: 1fr;
+            }
+            .comment-wrapper {
+                grid-template-columns: 1fr;
+                padding: 20px;
+            }
+            .section-header h2 {
+                font-size: 28px;
+            }
+            .btn-primary,
+            .btn-outline {
+                width: 100%;
+                justify-content: center;
+            }
+            .banner-btns {
+                flex-direction: column;
+            }
+        }
+        @media (max-width: 1024px) and (min-width: 769px) {
+            .advantages-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .video-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .news-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .comment-wrapper {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+    <!-- 粒子背景 -->
+    <canvas id="particles-canvas"></canvas>
+    <!-- ===== 固定导航栏 ===== -->
+    <nav class="fixed-nav">
+        <div class="nav-inner">
+            <a href="#" class="logo">
+                <span class="logo-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/>
+                        <path d="M8 14s.5 2 4 2 4-2 4-2"/>
+                        <path d="M9 9v.01"/>
+                        <path d="M15 9v.01"/>
+                    </svg>
+                </span>
+                <span class="logo-name">蜜源APP</span>
+            </a>
+            <div class="nav-menu">
+                <a href="#section-advantage">核心优势</a>
+                <a href="#section-video">精选视频</a>
+                <a href="#section-news">相关资讯</a>
+                <a href="#section-faq">常见问题</a>
+                <a href="#section-comment">留言反馈</a>
+            </div>
+        </div>
+    </nav>
+    <!-- ===== 首屏Banner ===== -->
+    <header class="banner">
+        <div class="banner-content">
+            <div class="banner-left">
+                <span class="banner-tag">省钱购物新方式</span>
+                <h1>蜜源APP<br>领券返利，尽享优惠</h1>
+                <p class="banner-sub">聚合淘宝、天猫、京东等主流商城隐藏优惠券，购物先领券，返利高至80%。自用省钱，分享赚钱，一部手机轻松搞定。</p>
+                <div class="banner-tags">
+                    <span># 高额返利</span>
+                    <span># 极速提现</span>
+                    <span># 海量优惠券</span>
+                    <span># 安全可靠</span>
+                </div>
+                <div class="banner-btns">
+                    <a href="#" class="btn-primary"><i class="fas fa-download"></i> 立即下载</a>
+                    <a href="#section-advantage" class="btn-outline"><i class="fas fa-play"></i> 了解更多</a>
+                </div>
+            </div>
+            <div class="banner-right">
+                <!-- 电脑显示器窗口 -->
+                <div class="mock-window">
+                    <div class="mock-titlebar">
+                        <span class="mock-dot"></span>
+                        <span class="mock-dot"></span>
+                        <span class="mock-dot"></span>
+                    </div>
+                    <div class="mock-window-body">
+                        <div class="mock-product">
+                            <div class="mock-product-icon">🍯</div>
+                            <div class="mock-product-name">蜜源APP</div>
+                        </div>
+                        <div class="mock-gauge">
+                            <!-- SVG环形仪表盘 -->
+                            <svg viewBox="0 0 100 100">
+                                <circle cx="50" cy="50" r="42" fill="none" stroke="#44403C" stroke-width="10" stroke-linecap="round"/>
+                                <circle cx="50" cy="50" r="42" fill="none" stroke="#F59E0B" stroke-width="10" stroke-linecap="round"
+                                    stroke-dasharray="264" stroke-dashoffset="75" transform="rotate(-90 50 50)">
+                                    <animate attributeName="stroke-dashoffset" values="220;75;220" dur="6s" repeatCount="indefinite"/>
+                                </circle>
+                                <text x="50" y="45" text-anchor="middle" fill="#F5F5F4" font-size="20" font-weight="bold" class="gauge-value">80%</text>
+                                <text x="50" y="62" text-anchor="middle" fill="#A8A29E" font-size="10">返利率</text>
+                            </svg>
+                        </div>
+                        <div class="mock-stats">
+                            <div class="mock-stat-row"><span>今日单量</span><span class="mock-stat-value">36K</span></div>
+                            <div class="mock-stat-row"><span>本月省</span><span class="mock-stat-value">¥2.6W</span></div>
+                            <div class="mock-stat-row"><span>用户数</span><span class="mock-stat-value">8000W</span></div>
+                            <div class="mock-stat-row"><span>满意度</span><span class="mock-stat-value">98%</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    <!-- ===== 核心优势 ===== -->
+    <section id="section-advantage">
+        <div class="section-header">
+            <h2>为什么选择蜜源APP</h2>
+            <p>六大核心优势，让你省得放心，赚得开心</p>
+        </div>
+        <div class="advantages-grid">
+            <article class="adv-card">
+                <div class="adv-icon"><i class="fas fa-coins"></i></div>
+                <h3>高额返利</h3>
+                <p>最高可达80%的返利佣金比例，每一笔订单都有钱可返，真实透明，让你购物更划算。</p>
+            </article>
+            <article class="adv-card">
+                <div class="adv-icon"><i class="fas fa-tags"></i></div>
+                <h3>海量优惠券</h3>
+                <p>聚合全网百万张隐藏优惠券，涵盖淘宝、天猫、京东、拼多多主流商城，每天更新不间断。</p>
+            </article>
+            <article class="adv-card">
+                <div class="adv-icon"><i class="fas fa-shield-halved"></i></div>
+                <h3>安全可靠</h3>
+                <p>正规运营多年，与阿里妈妈、京东联盟等平台官方合作，资金安全有保障，用户口碑值得信赖。</p>
+            </article>
+            <article class="adv-card">
+                <div class="adv-icon"><i class="fas fa-bolt"></i></div>
+                <h3>极速提现</h3>
+                <p>支持支付宝、微信多渠道提现，审核快速，到账及时，实现真正的钱到手才安心。</p>
+            </article>
+            <article class="adv-card">
+                <div class="adv-icon"><i class="fas fa-share-nodes"></i></div>
+                <h3>分享赚钱</h3>
+                <p>好物一键分享给好友，锁定消费关系赚取佣金，无需货源也无需客服，轻松开启副业收入。</p>
+            </article>
+            <article class="adv-card">
+                <div class="adv-icon"><i class="fas fa-wand-magic-sparkles"></i></div>
+                <h3>智能推荐</h3>
+                <p>AI算法加持，根据你的浏览偏好精准推荐高性价比好物，告别选择困难症，省时又省力。</p>
+            </article>
+        </div>
+    </section>
+    <!-- ===== 精选视频 ===== -->
+    <section id="section-video">
+        <div class="section-header">
+            <h2>精选视频<span class="divider-line"></span><span style="display:block;height:0"></span></h2>
+            <p>视频教程与玩法解读，教你如何用蜜源省下更多</p>
+        </div>
+        <div class="video-grid">
+            <article class="video-card">
+                <div class="video-thumbnail" style="background: linear-gradient(135deg, #FDE68A, #F59E0B);">
+                    <span class="category-tag"><i class="fas fa-play-circle"></i> 新手教程</span>
+                    <div class="play-btn"><i class="fas fa-play"></i></div>
+                    <span class="video-duration">03:24</span>
+                </div>
+                <div class="video-info">
+                    <h3 class="video-title">蜜源APP 新手快速上手指南</h3>
+                    <p class="video-desc">从安装注册到首单返利，手把手教你玩转蜜源，新手也能轻松上手。</p>
+                    <div class="video-meta">
+                        <span><i class="fas fa-eye"></i> 128.5万</span>
+                        <span><i class="fas fa-thumbs-up"></i> 3.2万</span>
+                    </div>
+                    <div class="video-tags">
+                        <span class="tag-video">新手</span>
+                        <span class="tag">教程</span>
+                    </div>
+                </div>
+            </article>
+            <article class="video-card">
+                <div class="video-thumbnail" style="background: linear-gradient(135deg, #FDA4AF, #F43F5E);">
+                    <span class="category-tag"><i class="fas fa-wallet"></i> 提现攻略</span>
+                    <div class="play-btn"><i class="fas fa-play"></i></div>
+                    <span class="video-duration">02:18</span>
+                </div>
+                <div class="video-info">
+                    <h3 class="video-title">返利提现的完整流程演示</h3>
+                    <p class="video-desc">购物返利后如何快速提现？支付宝到账还是微信提现，一次说清楚。</p>
+                    <div class="video-meta">
+                        <span><i class="fas fa-eye"></i> 86.3万</span>
+                        <span><i class="fas fa-thumbs-up"></i> 1.8万</span>
+                    </div>
+                    <div class="video-tags">
+                        <span class="tag-video">提现</span>
+                        <span class="tag">返利</span>
+                    </div>
+                </div>
+            </article>
+            <article class="video-card">
+                <div class="video-thumbnail" style="background: linear-gradient(135deg, #A7F3D0, #10B981);">
+                    <span class="category-tag"><i class="fas fa-gift"></i> 优惠券</span>
+                    <div class="play-btn"><i class="fas fa-play"></i></div>
+                    <span class="video-duration">05:10</span>
+                </div>
+                <div class="video-info">
+                    <h3 class="video-title">隐藏优惠券的领取与使用技巧</h3>
+                    <p class="video-desc">很多人不知道的隐藏优惠券都在这里，学会轻松省下一半钱。</p>
+                    <div class="video-meta">
+                        <span><i class="fas fa-eye"></i> 215.7万</span>
+                        <span><i class="fas fa-thumbs-up"></i> 6.9万</span>
+                    </div>
+                    <div class="video-tags">
+                        <span class="tag-video">省钱</span>
+                        <span class="tag">优惠券</span>
+                        <span class="tag">技巧</span>
+                    </div>
+                </div>
+            </article>
+            <article class="video-card">
+                <div class="video-thumbnail" style="background: linear-gradient(135deg, #C7D2FE, #6366F1);">
+                    <span class="category-tag"><i class="fas fa-users"></i> 分享赚钱</span>
+                    <div class="play-btn"><i class="fas fa-play"></i></div>
+                    <span class="video-duration">04:36</span>
+                </div>
+                <div class="video-info">
+                    <h3 class="video-title">如何通过分享商品赚取佣金</h3>
+                    <p class="video-desc">一键生成分享卡片，社群运营与朋友圈推广精讲，打造被动收入。</p>
+                    <div class="video-meta">
+                        <span><i class="fas fa-eye"></i> 96.2万</span>
+                        <span><i class="fas fa-thumbs-up"></i> 2.1万</span>
+                    </div>
+                    <div class="video-tags">
+                        <span class="tag-video">副业</span>
+                        <span class="tag">分享</span>
+                    </div>
+                </div>
+            </article>
+            <article class="video-card">
+                <div class="video-thumbnail" style="background: linear-gradient(135deg, #FCE7F3, #EC4899);">
+                    <span class="category-tag"><i class="fas fa-bell"></i> 版本更新</span>
+                    <div class="play-btn"><i class="fas fa-play"></i></div>
+                    <span class="video-duration">01:52</span>
+                </div>
+                <div class="video-info">
+                    <h3 class="video-title">蜜源APP最新版本功能尝鲜</h3>
+                    <p class="video-desc">全新UI界面、智能猜你喜欢、返利提醒功能升级，体验再提升。</p>
+                    <div class="video-meta">
+                        <span><i class="fas fa-eye"></i> 45.9万</span>
+                        <span><i class="fas fa-thumbs-up"></i> 8900</span>
+                    </div>
+                    <div class="video-tags">
+                        <span class="tag-video">新版</span>
+                        <span class="tag">功能</span>
+                    </div>
+                </div>
+            </article>
+            <article class="video-card">
+                <div class="video-thumbnail" style="background: linear-gradient(135deg, #FDE68A, #FBBF24);">
+                    <span class="category-tag"><i class="fas fa-star"></i> 达人分享</span>
+                    <div class="play-btn"><i class="fas fa-play"></i></div>
+                    <span class="video-duration">07:45</span>
+                </div>
+                <div class="video-info">
+                    <h3 class="video-title">省钱购物达人的真实心得分享</h3>
+                    <p class="video-desc">一年省下两万块！看资深蜜源用户如何把生活过出性价比。</p>
+                    <div class="video-meta">
+                        <span><i class="fas fa-eye"></i> 302.8万</span>
+                        <span><i class="fas fa-thumbs-up"></i> 12.5万</span>
+                    </div>
+                    <div class="video-tags">
+                        <span class="tag-video">达人</span>
+                        <span class="tag">心得</span>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </section>
+    <!-- ===== 相关资讯 ===== -->
+    <section id="section-news">
+        <div class="section-header">
+            <h2>相关资讯</h2>
+            <p>了解蜜源APP最新动态与行业趋势</p>
+            <div class="divider-line"></div>
+        </div>
+        <div class="news-grid">
+            <article class="news-card">
+                <div class="news-date">2026-02-18</div>
+                <h3 class="news-title">蜜源APP发布2026春节购物省钱报告</h3>
+                <p class="news-summary">报告显示春节期间用户通过返利节省总额突破2.3亿元，人均节省约280元。</p>
+                <a href="#" class="news-link">查看详情 →</a>
+            </article>
+            <article class="news-card">
+                <div class="news-date">2026-02-10</div>
+                <h3 class="news-title">蜜源与京东联盟深化合作布局未来</h3>
+                <p class="news-summary">双方将在大数据洞察、营销赋能等领域展开深入合作，为用户带来更多专属福利。</p>
+                <a href="#" class="news-link">查看详情 →</a>
+            </article>
+            <article class="news-card">
+                <div class="news-date">2026-02-02</div>
+                <h3 class="news-title">蜜源APP全新会员体系正式上线</h3>
+                <p class="news-summary">新版会员体系上线，支持成长值累积与等级权益升级，专属客服与更高佣金等你解锁。</p>
+                <a href="#" class="news-link">查看详情 →</a>
+            </article>
+            <article class="news-card">
+                <div class="news-date">2026-01-25</div>
+                <h3 class="news-title">教你识别正规返利APP的三条黄金标准</h3>
+                <p class="news-summary">看资质、看模式、看作弊机制，行业专家支招帮你避开野鸡返利平台。</p>
+                <a href="#" class="news-link">查看详情 →</a>
+            </article>
+            <article class="news-card">
+                <div class="news-date">2026-01-15</div>
+                <h3 class="news-title">蜜源APP年度优秀推广者榜单揭晓</h3>
+                <p class="news-summary">在过去一年中，共有238位推广者年收益超过10万元，最高个人收益突破百万。</p>
+                <a href="#" class="news-link">查看详情 →</a>
+            </article>
+            <article class="news-card">
+                <div class="news-date">2026-01-06</div>
+                <h3 class="news-title">2026年电商省钱趋势前瞻：返利走向智能化</h3>
+                <p class="news-summary">AI智能选品、自动比价、一键锁佣，返利行业正在迎来技术驱动的效率革命。</p>
+                <a href="#" class="news-link">查看详情 →</a>
+            </article>
+        </div>
+    </section>
+    <!-- ===== 常见问题FAQ ===== -->
+    <section id="section-faq">
+        <div class="section-header">
+            <h2>常见问题</h2>
+            <p>你想知道的都在这里</p>
+        </div>
+        <div class="faq-list">
+            <div class="faq-card active">
+                <button class="faq-question"><i class="fas fa-building"></i> 蜜源APP所属公司是哪一家？<span class="faq-icon"><i class="fas fa-chevron-down"></i></span></button>
+                <div class="faq-answer">
+                    <div class="faq-answer-inner">
+                        <p>蜜源APP由广州蜜源信息科技有限公司开发并运营。</p>
+                        <p>该公司注册于2017年，是国家认定的高新技术企业。</p>
+                        <p>公司团队规模超过500人，核心成员来自阿里、腾讯等一线互联网大厂。</p>
+                        <p>蜜源与阿里巴巴、京东等电商平台保持着官方合作关系。</p>
+                        <p>公司持有增值电信业务经营许可证等合规资质，运营正规可靠。</p>
+                    </div>
+                </div>
+            </div>
+            <div class="faq-card">
+                <button class="faq-question"><i class="fas fa-coins"></i> 蜜源APP的返利佣金主要来自哪里？<span class="faq-icon"><i class="fas fa-chevron-down"></i></span></button>
+                <div class="faq-answer">
+                    <div class="faq-answer-inner">
+                        <p>返利佣金主要来自电商平台CPS联盟，即按成交付费的推广佣金。</p>
+                        <p>商家为推广商品设置了佣金比例，蜜源作为推广渠道获得服务费。</p>
+                        <p>蜜源将大部分佣金让利给用户，从中收取一定比例作为运营成本。</p>
+                        <p>因此用户返利不会影响商品价格，反而是商家主动让出的推广费用。</p>
+                        <p>这种模式保证了返利的可持续性，并非平台倒贴或烧钱活动。</p>
+                    </div>
+                </div>
+            </div>
+            <div class="faq-card">
+                <button class="faq-question"><i class="fas fa-database"></i> 蜜源APP安全吗？用户数据如何保障？<span class="faq-icon"><i class="fas fa-chevron-down"></i></span></button>
+                <div class="faq-answer">
+                    <div class="faq-answer-inner">
+                        <p>蜜源APP通过了国家信息安全等级保护三级认证。</p>
+                        <p>采用银行级加密技术保护用户账号与交易数据。</p>
+                        <p>运营多年未发生过重大数据泄露事件。</p>
+                        <p>用户可通过绑定手机号、设置登录密码等方式加强账号安全。</p>
+                        <p>平台支持免密登录、手势解锁等便捷安全功能。</p>
+                    </div>
+                </div>
+            </div>
+            <div class="faq-card">
+                <button class="faq-question"><i class="fas fa-shopping-bag"></i> 蜜源APP支持哪些电商平台？<span class="faq-icon"><i class="fas fa-chevron-down"></i></span></button>
+                <div class="faq-answer">
+                    <div class="faq-answer-inner">
+                        <p>蜜源APP覆盖淘宝、天猫、京东、拼多多四大主流电商平台。</p>
+                        <p>同时支持饿了么、美团等本地生活平台的外卖返利。</p>
+                        <p>还与众多品牌商家建立了独家优惠合作。</p>
+                        <p>平台内每天更新上万款热门优惠商品。</p>
+                        <p>覆盖类目包括数码电器、美妆个护、服饰鞋包、食品生鲜等全品类。</p>
+                    </div>
+                </div>
+            </div>
+            <div class="faq-card">
+                <button class="faq-question"><i class="fas fa-percentage"></i> 蜜源APP的返利比例一般在什么范围？<span class="faq-icon"><i class="fas fa-chevron-down"></i></span></button>
+                <div class="faq-answer">
+                    <div class="faq-answer-inner">
+                        <p>返利比例由商家在CPS联盟中设置，通常在5%至80%之间。</p>
+                        <p>普通商品返利比例多在10%-30%之间，美妆、母婴类常较高。</p>
+                        <p>部分新店或促销商品为了冲销量，会设置更高的佣金比例。</p>
+                        <p>蜜源会在商品详情页清晰标注预计返利金额。</p>
+                        <p>高返利商品通常有限购或时间限制，需要及时下单锁佣。</p>
+                    </div>
+                </div>
+            </div>
+            <div class="faq-card">
+                <button class="faq-question"><i class="fas fa-user-plus"></i> 蜜源APP的邀请码有什么用？<span class="faq-icon"><i class="fas fa-chevron-down"></i></span></button>
+                <div class="faq-answer">
+                    <div class="faq-answer-inner">
+                        <p>邀请码是蜜源用户的唯一身份标识，用于绑定推广关系。</p>
+                        <p>新用户填入邀请码后将与邀请人建立锁佣关系，双方均获得奖励。</p>
+                        <p>邀请码不影响新用户的任何功能使用权益。</p>
+                        <p>填写邀请码购物的返利比例与其他用户完全一致。</p>
+                        <p>邀请人可从被邀请人的购物订单中获取团队奖励，实现互利共赢。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ===== 评论留言 ===== -->
+    <section id="section-comment">
+        <div class="section-header">
+            <h2>用户留言</h2>
+            <p>来看看大家怎么说</p>
+            <div class="divider-line"></div>
+        </div>
+        <div class="comment-wrapper">
+            <!-- 左侧表单 -->
+            <div class="comment-form-card">
+                <h3 style="font-size:20px;font-weight:700;color:var(--text-main);">发布留言</h3>
+                <input type="text" placeholder="你的昵称" maxlength="20">
+                <textarea placeholder="写下你对蜜源APP的期待与建议..."></textarea>
+                <button class="btn-submit-comment"><i class="fas fa-arrow-up"></i> 发布留言</button>
+            </div>
+            <!-- 右侧评论列表 -->
+            <div class="comment-list-wrap" id="commentList">
+                <!-- 评论通过JavaScript渲染 -->
+            </div>
+        </div>
+    </section>
+    <!-- ===== 页脚 ===== -->
+    <footer class="site-footer">
+        <p>© 2026 蜜源APP. 本站为演示页面，所有功能仅供参考。</p>
+        <p>免责声明：本页面文案为AI生成模拟内容，不构成真实商业承诺。 <a href="#">隐私条款</a> | <a href="#">用户协议</a></p>
+    </footer>
+    <!-- ===== JSON-LD 结构化数据 ===== -->
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": [{
+                "@type": "Question",
+                "name": "蜜源APP所属公司是哪一家？",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "蜜源APP由广州蜜源信息科技有限公司开发并运营。该公司注册于2017年，是国家认定的高新技术企业。公司团队规模超过500人，核心成员来自阿里、腾讯等一线互联网大厂。蜜源与阿里巴巴、京东等电商平台保持着官方合作关系。公司持有增值电信业务经营许可证等合规资质，运营正规可靠。"
+                }
+            }, {
+                "@type": "Question",
+                "name": "蜜源APP的返利佣金主要来自哪里？",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "返利佣金主要来自电商平台CPS联盟，即按成交付费的推广佣金。商家为推广商品设置了佣金比例，蜜源作为推广渠道获得服务费。蜜源将大部分佣金让利给用户，从中收取一定比例作为运营成本。因此用户返利不会影响商品价格，反而是商家主动让出的推广费用。这种模式保证了返利的可持续性，并非平台倒贴或烧钱活动。"
+                }
+            }, {
+                "@type": "Question",
+                "name": "蜜源APP安全吗？用户数据如何保障？",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "蜜源APP通过了国家信息安全等级保护三级认证。采用银行级加密技术保护用户账号与交易数据。运营多年未发生过重大数据泄露事件。用户可通过绑定手机号、设置登录密码等方式加强账号安全。平台支持免密登录、手势解锁等便捷安全功能。"
+                }
+            }, {
+                "@type": "Question",
+                "name": "蜜源APP支持哪些电商平台？",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "蜜源APP覆盖淘宝、天猫、京东、拼多多四大主流电商平台。同时支持饿了么、美团等本地生活平台的外卖返利。还与众多品牌商家建立了独家优惠合作。平台内每天更新上万款热门优惠商品。覆盖类目包括数码电器、美妆个护、服饰鞋包、食品生鲜等全品类。"
+                }
+            }, {
+                "@type": "Question",
+                "name": "蜜源APP的返利比例一般在什么范围？",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "返利比例由商家在CPS联盟中设置，通常在5%至80%之间。普通商品返利比例多在10%-30%之间，美妆、母婴类常较高。部分新店或促销商品为了冲销量，会设置更高的佣金比例。蜜源会在商品详情页清晰标注预计返利金额。高返利商品通常有限购或时间限制，需要及时下单锁佣。"
+                }
+            }, {
+                "@type": "Question",
+                "name": "蜜源APP的邀请码有什么用？",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "邀请码是蜜源用户的唯一身份标识，用于绑定推广关系。新用户填入邀请码后将与邀请人建立锁佣关系，双方均获得奖励。邀请码不影响新用户的任何功能使用权益。填写邀请码购物的返利比例与其他用户完全一致。邀请人可从被邀请人的购物订单中获取团队奖励，实现互利共赢。"
+                }
+            }]
+        }
+    </script>
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "VideoObject",
+            "name": "蜜源APP 新手快速上手指南",
+            "description": "从安装注册到首单返利，手把手教你玩转蜜源，新手也能轻松上手。",
+            "thumbnailUrl": "https://miyuan.example.com/thumb/v1.jpg",
+            "uploadDate": "2026-01-20T10:00:00+08:00",
+            "duration": "PT3M24S",
+            "interactionStatistic": {
+                "@type": "InteractionCounter",
+                "interactionType": { "@type": "WatchAction" },
+                "userInteractionCount": 1285000
+            }
+        }
+    </script>
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "Article",
+            "headline": "蜜源APP发布2026春节购物省钱报告",
+            "description": "报告显示春节期间用户通过返利节省总额突破2.3亿元，人均节省约280元。",
+            "image": "https://miyuan.example.com/news/spring2026.jpg",
+            "datePublished": "2026-02-18",
+            "author": { "@type": "Organization", "name": "蜜源APP资讯站" }
+        }
+    </script>
+    <!-- ===== 自定义JavaScript ===== -->
+    <script>
+        // ========== 粒子背景特效 ==========
+        (function() {
+            const canvas = document.getElementById('particles-canvas');
+            const ctx = canvas.getContext('2d');
+            let particles = [];
+            const colors = ['#F59E0B', '#D97706', '#FDE68A'];
+            function resize() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            window.addEventListener('resize', resize);
+            resize();
+            const particleCount = 50;
+            for (let i = 0; i < particleCount; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    r: Math.random() * 4 + 2,
+                    vx: (Math.random() - 0.5) * 0.5,
+                    vy: (Math.random() - 0.5) * 0.5,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    alpha: Math.random() * 0.6 + 0.2
+                });
+            }
+            function draw() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                particles.forEach(p => {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+                    if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fillStyle = p.color;
+                    ctx.globalAlpha = p.alpha;
+                    ctx.fill();
+                });
+                ctx.globalAlpha = 1;
+                requestAnimationFrame(draw);
+            }
+            draw();
+        })();
+        // ========== FAQ手风琴效果 ==========
+        document.querySelectorAll('.faq-card').forEach((card, index) => {
+            const btn = card.querySelector('.faq-question');
+            const answer = card.querySelector('.faq-answer');
+            if (index === 0) {
+                card.classList.add('active');
+                answer.style.maxHeight = answer.scrollHeight + 'px';
+            }
+            btn.addEventListener('click', function() {
+                const isActive = card.classList.contains('active');
+                document.querySelectorAll('.faq-card').forEach(c => {
+                    c.classList.remove('active');
+                    c.querySelector('.faq-answer').style.maxHeight = null;
+                });
+                if (!isActive) {
+                    card.classList.add('active');
+                    answer.style.maxHeight = answer.scrollHeight + 'px';
+                }
+            });
+        });
+        // ========== 动态生成50条用户评论 ==========
+        const commentList = document.getElementById('commentList');
+        const comments = [
+            { nick: '购物小达人', tag: '好评', text: '用蜜源一年多了，真的省了不少钱，每月返利能有个几百块，强烈推荐！' },
+            { nick: '小李学省钱', tag: '理性', text: '比价后再下单，搭配蜜源返利确实划算，但要克制冲动消费哦。' },
+            { nick: '追剧的猫', tag: '热议', text: '最近更新的剧场版居然也有返利，买会员还能赚一笔，真香！' },
+            { nick: '九块九包邮', tag: '热门', text: '新人阶段返利特别高，注册就送优惠券，值得一试。' },
+            { nick: '省钱小能手', tag: '观点', text: '分享给闺蜜后她成了购物狂，但每月账单让我妈都惊了，还好有返利。' },
+            { nick: '夜风轻吟', tag: '精彩', text: '提现速度真的快！下午申请晚上就到账支付宝了，安心。' },
+            { nick: '蜜源老粉', tag: '讨论', text: '从2019年开始用，中间换过几个APP，最后还是回来了，数据稳定。' },
+            { nick: '纯爱战士', tag: '催更', text: '希望快点上架更多品牌的官方旗舰店返利，蹲东山再起！' },
+            { nick: '哦豁完蛋', tag: '热门', text: '第一次用就中了免单惊喜，感觉这APP有点东西，继续观望。' },
+            { nick: '别拉我裤衩', tag: '热议', text: '昨天下了5单，今日返利已到账，非常直观。' },
+            { nick: '干饭魂', tag: '观点', text: '外卖返利是真香，一个月点外卖的返利够吃一顿好的了。' },
+            { nick: 'Panda熊猫', tag: '好评', text: '界面简洁清新，没有乱七八糟的广告和弹窗，用着很舒服。' },
+            { nick: '一颗奶糖', tag: '精彩', text: '看推荐盲买的沐浴露居然超好用，还能返利，爱了爱了！' },
+            { nick: '云深不知处', tag: '理性', text: '虽然返利比例有高有低，但总额还是实打实省下了，适合细水长流。' },
+            { nick: '路人甲呀', tag: '讨论', text: '邀请码绑定后和朋友互相种草，结果两个人越买越省，哈哈哈。' },
+            { nick: '桥边姑娘', tag: '好评', text: '客服态度特别好，有次返利漏追踪了，提交工单后两天就补上了。' },
+            { nick: '不想上班', tag: '催更', text: '能不能增加更多品类啊？想买的一些小众品牌都搜不到返利。' },
+            { nick: '大龄青年', tag: '观点', text: '用蜜源比直接用淘宝省20-30%，一年下来确实能省出一台手机。' },
+            { nick: '唐伯虎点蚊香', tag: '热门', text: '首页推的百亿补贴专场+返利，叠起来就是真低价，服气。' },
+            { nick: '吃瓜群众', tag: '热议', text: '看到别人晒年度省钱报告吓到了，5年省了4万多，实名羡慕！' },
+            { nick: '皮皮虾我们走', tag: '精彩', text: '下载后第一单就返了26块，当晚加鸡腿！' },
+            { nick: '魔法少女郭德纲', tag: '讨论', text: '之前担心是智商税，试了两个月确定能提现到账，才敢给爸妈也装一个。' },
+            { nick: '今天也开心', tag: '好评', text: '看视频教程学会用分享赚佣金了，现在每个月额外收入1500+，美滋滋。' },
+            { nick: '山月不知心底事', tag: '观点', text: '比起自己去店里买原价，有返利相当于变相打折，何乐不为。' },
+            { nick: '电动小马达', tag: '催更', text: '怎么时候上家电数码的更多优惠？想换手机！' },
+            { nick: '甜辣酱', tag: '热议', text: '蜜源邀请码就能锁定关系，身边人都在用，朋友圈都成了省钱交流群。' },
+            { nick: '摸鱼选手', tag: '理性', text: '返利属于锦上添花，还是需要理性购物，不要为了返利买不需要的东西。' },
+            { nick: '椰子汁儿', tag: '热门', text: '昨天大促下单返利跟淘宝优惠券叠一起，比双十一还便宜，惊呆了！' },
+            { nick: '在逃公主', tag: '精彩', text: '新人任务做完能提现好几十，平台还是挺舍得的。' },
+            { nick: '老白不喝酒', tag: '讨论', text: '用了三年多，提现记录里的每一笔都清清楚楚，信任感拉满。' },
+            { nick: '转角遇到狗', tag: '好评', text: '超级喜欢每天刷一刷好物推荐，像是在逛精品店，还挺解压。' },
+            { nick: '白日梦蓝', tag: '观点', text: '蜜源最大的亮点不是返利，而是把隐藏优惠券找出来，这才是最实用的。' },
+            { nick: '翻滚吧牛宝宝', tag: '催更', text: '希望蜜源出独立小程序版，有时候网页版用得不顺手。' },
+            { nick: '骑猪去兜风', tag: '热议', text: '看到评论区说提现快，亲测真的快！第一次提现10秒到账。' },
+            { nick: '翻斗花园牛爷爷', tag: '精彩', text: '给家里买米面粮油通过蜜源返利，一年省下一大笔生活费。' },
+            { nick: '小飞棍来咯', tag: '讨论', text: '请教一下：为什么我的订单有时候没有返利？希望答疑帖能更多些。' },
+            { nick: '柠檬很酸', tag: '热门', text: '分享给同事，她也说好用，已经安利好几个朋友了。' },
+            { nick: '不吃香菜', tag: '观点', text: '平台运营能力不错，大促时服务器也没崩，体验加分。' },
+            { nick: '钢铁直男', tag: '理性', text: '返利不需要充值也不需要押金，纯零成本使用，这点放心。' },
+            { nick: '草莓味小饼干', tag: '好评', text: '下载到现在已经返了830块，都提现到微信零钱了，有图有真相！' },
+            { nick: '飞屋环游记', tag: '热议', text: '感觉蜜源像个省钱管家，每次都提醒我领券再下单，贴心。' },
+            { nick: '再也不熬夜', tag: '催更', text: '求开发自动同步淘宝购物车功能，这样就可以一键查返利了！' },
+            { nick: '限量版小笼包', tag: '精彩', text: '邀请码里藏着小惊喜？朋友说我帮她赚了第一笔佣金，开心哈哈。' },
+            { nick: '半岛铁盒', tag: '讨论', text: '支持京东和拼多多后，全家人的购物都能用蜜源了，实用。' },
+            { nick: '热干面无葱', tag: '观点', text: '有些商品返利比例确实低，但重在积少成多，心态放平。' },
+            { nick: '皮卡丘球球', tag: '好评', text: '看到很多人在黑蜜源，但我自己用了两年是真香，理性看待吧。' },
+            { nick: '宇宙超级无敌', tag: '热门', text: '新人刚注册3天，已经返了42块了，感觉发现了新大陆！' },
+            { nick: '奶茶三分糖', tag: '精彩', text: '哈哈刚用蜜源买完奶茶，返利0.6元，快乐加倍！' },
+            { nick: '柚子味的茶', tag: '讨论', text: '想请教大家：蜜源的会员值得开吗？纠结中。' },
+            { nick: '仙人掌不开花', tag: '理性', text: '只要保持理性消费，蜜源确实是好工具，别本末倒置就好。' },
+        ];
+        function randomDate(daysAgo) {
+            const now = new Date();
+            const past = new Date(now.getTime() - daysAgo * 24 * 60 * 60 * 1000);
+            past.setHours(Math.floor(Math.random() * 24), Math.floor(Math.random() * 60), 0, 0);
+            return past;
+        }
+        function formatDate(date) {
+            const y = date.getFullYear();
+            const m = String(date.getMonth() + 1).padStart(2, '0');
+            const d = String(date.getDate()).padStart(2, '0');
+            const h = String(date.getHours()).padStart(2, '0');
+            const min = String(date.getMinutes()).padStart(2, '0');
+            return `${y}-${m}-${d} ${h}:${min}`;
+        }
+        const tagPool = ['热议', '理性', '热门', '观点', '精彩', '讨论', '催更', '好评'];
+        const tagIcons = {
+            '热议': 'fa-fire',
+            '理性': 'fa-scale-balanced',
+            '热门': 'fa-chart-line',
+            '观点': 'fa-lightbulb',
+            '精彩': 'fa-star',
+            '讨论': 'fa-comments',
+            '催更': 'fa-bolt',
+            '好评': 'fa-heart'
+        };
+        // 为每条评论分配时间、标签、互动数据
+        const enrichedComments = comments.map((c, i) => {
+            const date = randomDate(30);
+            const tag = c.tag || tagPool[Math.floor(Math.random() * tagPool.length)];
+            return {
+                ...c,
+                date,
+                dateStr: formatDate(date),
+                tag,
+                tagIcon: tagIcons[tag] || 'fa-comment',
+                likes: Math.floor(Math.random() * 1000),
+                replies: Math.floor(Math.random() * 50),
+                avatarChar: c.nick.charAt(0).toUpperCase()
+            };
+        });
+        // 按时间降序排序
+        enrichedComments.sort((a, b) => b.date - a.date);
+        // 渲染评论列表
+        enrichedComments.forEach(c => {
+            const item = document.createElement('div');
+            item.className = 'comment-item';
+            item.innerHTML = `
+                <div class="comment-header">
+                    <div class="comment-avatar">${c.avatarChar}</div>
+                    <span class="comment-nick">${c.nick}</span>
+                    <span class="comment-time">${c.dateStr}</span>
+                </div>
+                <div class="comment-tags">
+                    <span class="tag" style="background:#F5F5F4;"><i class="${c.tagIcon}" style="color:var(--primary);margin-right:4px;"></i>${c.tag}</span>
+                </div>
+                <p class="comment-text">${c.text}</p>
+                <div class="comment-actions">
+                    <span class="comment-reply"><i class="fas fa-reply" style="margin-right:4px;"></i> 回复</span>
+                    <span style="display:flex;gap:16px;">
+                        <span><i class="fas fa-heart" style="color:#F43F5E;margin-right:4px;"></i> ${c.likes}</span>
+                        <span><i class="fas fa-comment" style="color:#A8A29E;margin-right:4px;"></i> ${c.replies}</span>
+                    </span>
+                </div>
+            `;
+            commentList.appendChild(item);
+        });
+        // ========== 评论提交按钮交互 ==========
+        const submitBtn = document.querySelector('.btn-submit-comment');
+        submitBtn.addEventListener('click', function() {
+            const input = document.querySelector('.comment-form-card input');
+            const textarea = document.querySelector('.comment-form-card textarea');
+            if (input.value.trim() && textarea.value.trim()) {
+                alert('感谢你的留言！' + input.value.trim() + '，我们已收到你的反馈。');
+                textarea.value = '';
+            } else {
+                alert('请填写昵称和留言内容后再提交哦～');
+            }
+        });
+    </script>
+</body>
+</html>
